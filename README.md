@@ -27,6 +27,16 @@ nodes should link (`CALLS`) to the backend's `Endpoint` nodes.
 | login                | POST   | `/auth/login`              | ✅                    |
 | fetchNotifications   | GET    | `/notifications`           | ❌ dangling (no endpoint) |
 
+## Requests (`after`)
+
+Delta from `main`:
+
+- **added** `assignBounty` → `POST /bounties/${id}/assign`
+- **added** `fetchWorkspaceBounties` → `GET /workspaces/${id}/bounties`
+- **renamed** `fetchPeople`/`getPerson` → `fetchUsers`/`getUser` (`/users`)
+- **removed** `deleteBounty`
+- `fetchNotifications` stays dangling
+
 ## Run
 
 ```bash

@@ -35,6 +35,12 @@ export async function updateBounty(id: string, input: { title: string }): Promis
   return res.json();
 }
 
-export async function deleteBounty(id: string): Promise<void> {
-  await fetch(`${BASE}/bounties/${id}`, { method: "DELETE" });
+// New in the evolved state: assign a bounty to a person.
+export async function assignBounty(id: string, personId: string): Promise<Bounty> {
+  const res = await fetch(`${BASE}/bounties/${id}/assign`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ personId }),
+  });
+  return res.json();
 }
